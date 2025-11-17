@@ -1,0 +1,14 @@
+# k8s/ingress.yaml
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: frontend-ingress
+  annotations:
+    kubernetes.io/ingress.class: gce # Use Google Cloud Load Balancer
+spec:
+  defaultBackend:
+    service:
+      name: frontend-service # Expose the Nginx service
+      port:
+        number: 80

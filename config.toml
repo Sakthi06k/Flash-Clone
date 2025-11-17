@@ -1,0 +1,51 @@
+concurrent = 1
+check_interval = 0
+connection_max_age = "15m0s"
+shutdown_timeout = 0
+
+[session_server]
+  session_timeout = 1800
+
+[[runners]]
+  name = "k8s-M"
+  url = "https://gitlab.com"
+  id = 49934957
+  token = "glrt-HF78-8S7ooMLh6UV2FrwRm86MQpwOjE4aGp6ZQp0OjMKdTppNThrMxg.01.1j1fdp0wo"
+  token_obtained_at = 2025-09-29T02:15:11Z
+  token_expires_at = 0001-01-01T00:00:00Z
+  executor = "shell"
+
+  # The output directory for the checkout (already correct for Filestore mount)
+  builds_dir = "/mnt/filestore-mirror/gitlab-runner-builds"
+
+  # 🔑 STEP 1: Crucial—Disable the slow, default clone from gitlab.com
+  git_strategy = "none"
+
+  # We still set this, but it doesn't matter much since we use 'none'
+  git_shallow_clone = true
+
+  # 🔑 STEP 2: The custom script to perform the fast clone from the local mirror
+  # The script MUST be enclosed in triple quotes (""")
+  pre_clone_script = """
+    # 1. Navigate to the job's temporary checkout directory
+    cd "$CI_PROJECT_DIR"
+
+    echo "Starting fast clone from local Filestore mirror..."
+
+    # 2. Perform the clone using the local bare mirror as a 'reference' (instantaneous hard-linking)
+    # The Filestore path must be accessible to the runner.
+    git clone --reference /mnt/filestore-mirror/devops_dynamos.git \
+              --branch "$CI_COMMIT_REF_NAME" \
+              "$CI_REPOSITORY_URL" \
+              .
+
+    # 3. Ensure we check out the exact commit for this job
+    git checkout "$CI_COMMIT_SHA"
+    echo "Local clone complete. Ready to build."
+  """
+
+  [runners.cache]
+    MaxUploadedArchiveSize = 0
+    [runners.cache.s3]
+    [runners.cache.gcs]
+    [runners.cache.azure]

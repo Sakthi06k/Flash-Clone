@@ -1,0 +1,16 @@
+# k8s/service.yaml
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+  labels:
+    app: frontend
+spec:
+  type: ClusterIP 
+  selector:
+    app: frontend
+  ports:
+    - protocol: TCP
+      port: 80 
+      targetPort: 80 # Target the Nginx container port

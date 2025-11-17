@@ -1,0 +1,21 @@
+# Dependencies and Configuration
+node_modules
+npm-debug.log
+.npm
+
+# Source Control
+.git
+.gitignore
+
+# IDE and Environment
+.vscode
+.env
+.DS_Store
+
+# Build Output
+build
+dist
+out
+
+# contains large data
+files

@@ -1,0 +1,22 @@
+[
+  {
+    "action": {
+      "type": "DELETE"
+    },
+    "condition": {
+      "olderThan": "604800s",
+      "tagState": "ANY"
+    },
+    "name": "delete-versions-older-than-7-days"
+  },
+  {
+    "action": {
+      "type": "KEEP"
+    },
+    "condition": {
+      "newerThan": "432000s",
+      "tagState": "ANY"
+    },
+    "name": "keep-versions-for-5-days"
+  }
+]

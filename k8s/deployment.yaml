@@ -1,0 +1,31 @@
+# k8s/deployment.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  labels:
+    app: frontend
+spec:
+  replicas: 1 
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend-container
+          # The image will be substituted by your CI/CD pipeline
+          image: ${IMAGE_URI}
+          ports:
+            - containerPort: 80 # Nginx port
+          resources:
+            requests:
+              cpu: "100m"  # Low request for low-budget cluster
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
